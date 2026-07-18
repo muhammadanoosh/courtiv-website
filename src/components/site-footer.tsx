@@ -46,7 +46,7 @@ export function SiteFooter() {
             </ul>
           </div>
         </div>
-        <p className='footer-copy'>&copy; {year} Courtiv. All rights reserved.</p>
+        <p className='footer-copy'>&copy; {year} Courtiv Pvt Ltd. All rights reserved.</p>
       </div>
     </footer>
   )
