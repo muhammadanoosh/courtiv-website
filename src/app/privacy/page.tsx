@@ -148,7 +148,7 @@ export default function PrivacyPage() {
 
             <h2>12. Contact</h2>
             <p>
-              Courtiv
+              Courtiv Pvt Ltd
               <br />
               Email: <a href='mailto:info@courtiv.com'>info@courtiv.com</a>
             </p>
