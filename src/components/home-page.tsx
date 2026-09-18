@@ -89,7 +89,7 @@ const steps = [
   {
     num: '01',
     title: 'Set up your courts',
-    description: 'Add facilities by sport, define availability, and keep your venue inventory current.',
+    description: 'Add clubs by sport, define availability, and keep your venue inventory current.',
   },
   {
     num: '02',
