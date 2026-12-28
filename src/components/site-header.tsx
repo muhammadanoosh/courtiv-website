@@ -1,5 +1,6 @@
 'use client'
 
+import { CONTACT_INFO } from '@/lib/contact-info'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -52,7 +53,7 @@ export function SiteHeader({ solid = false }: SiteHeaderProps) {
             <Link className='btn btn--outline' href='/#contact'>
               Contact
             </Link>
-            <a className='btn btn--primary' href='mailto:info@courtiv.com'>
+            <a className='btn btn--primary' href={`mailto:${CONTACT_INFO.supportEmail}`}>
               Get in touch
             </a>
           </div>
@@ -76,7 +77,7 @@ export function SiteHeader({ solid = false }: SiteHeaderProps) {
             </Link>
           ))}
           <div className='mobile-nav__cta'>
-            <a className='btn btn--primary btn--block' href='mailto:info@courtiv.com'>
+            <a className='btn btn--primary btn--block' href={`mailto:${CONTACT_INFO.supportEmail}`}>
               Get in touch
             </a>
           </div>

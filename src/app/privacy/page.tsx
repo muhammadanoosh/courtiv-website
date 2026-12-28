@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
+import { CONTACT_INFO, LEGAL_UPDATED_AT } from '@/lib/contact-info'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -17,19 +18,19 @@ export default function PrivacyPage() {
             <div className='section-bar'></div>
             <p className='section-label'>Legal</p>
             <h1>Privacy Policy</h1>
-            <p>Last updated: July 18, 2026</p>
+            <p>Last Updated: {LEGAL_UPDATED_AT}</p>
           </div>
 
           <article className='legal-content'>
             <h2>1. Who we are</h2>
             <p>
-              Courtiv (“Courtiv”, “we”, “us”, or “our”) provides a multi-tenant court and
+              {CONTACT_INFO.companyName} (“Courtiv”, “we”, “us”, or “our”) provides a multi-tenant court and
               club management platform for sports venues, including booking, tournaments,
               memberships, CRM, analytics, and related services (the “Service”).
             </p>
             <p>
               For privacy questions, contact us at{' '}
-              <a href='mailto:info@courtiv.com'>info@courtiv.com</a>.
+              <a href={`mailto:${CONTACT_INFO.supportEmail}`}>{CONTACT_INFO.supportEmail}</a>.
             </p>
 
             <h2>2. Information we collect</h2>
@@ -120,7 +121,7 @@ export default function PrivacyPage() {
               Depending on your location, you may have rights to access, correct, delete,
               or export your personal information, or to object to or restrict certain
               processing. To exercise these rights, email{' '}
-              <a href='mailto:info@courtiv.com'>info@courtiv.com</a>. If you are a club
+              <a href={`mailto:${CONTACT_INFO.supportEmail}`}>{CONTACT_INFO.supportEmail}</a>. If you are a club
               member, you may also need to contact your club administrator for data they
               control.
             </p>
@@ -148,9 +149,13 @@ export default function PrivacyPage() {
 
             <h2>12. Contact</h2>
             <p>
-              Courtiv Pvt Ltd
+              {CONTACT_INFO.companyName}
               <br />
-              Email: <a href='mailto:info@courtiv.com'>info@courtiv.com</a>
+              {CONTACT_INFO.address}
+              <br />
+              Phone: <a href={`tel:${CONTACT_INFO.phone}`}>{CONTACT_INFO.phone}</a>
+              <br />
+              Email: <a href={`mailto:${CONTACT_INFO.supportEmail}`}>{CONTACT_INFO.supportEmail}</a>
             </p>
             <p>
               See also our <Link href='/terms'>Terms of Service</Link>.

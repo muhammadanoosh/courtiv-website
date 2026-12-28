@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
+import { CONTACT_INFO, LEGAL_UPDATED_AT } from '@/lib/contact-info'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -17,11 +18,20 @@ export default function TermsPage() {
             <div className='section-bar'></div>
             <p className='section-label'>Legal</p>
             <h1>Terms of Service</h1>
-            <p>Last updated: July 18, 2026</p>
+            <p>Last Updated: {LEGAL_UPDATED_AT}</p>
           </div>
 
           <article className='legal-content'>
             <h2>1. Agreement</h2>
+            <p>
+              This website is owned and operated by <strong>{CONTACT_INFO.companyName}</strong>{' '}
+              (“Courtiv”, “we”, “us” or “our”), its legal owner and operator.
+            </p>
+            <p>
+              Legal business name: <strong>{CONTACT_INFO.companyName}</strong>
+              <br />
+              Registered office address and principal place of business: {CONTACT_INFO.address}
+            </p>
             <p>
               These Terms of Service (“Terms”) govern your access to and use of the Courtiv
               website, applications, and platform (the “Service”). By creating an account,
@@ -140,18 +150,27 @@ export default function TermsPage() {
               limits) will survive.
             </p>
 
-            <h2>15. Governing law</h2>
+            <h2>15. Governing Law and Jurisdiction</h2>
             <p>
-              These Terms are governed by the laws applicable to Courtiv’s principal place
-              of business, without regard to conflict-of-law principles, unless mandatory
-              local consumer law provides otherwise.
+              These Terms and Conditions shall be governed by and interpreted in accordance
+              with the laws of the Islamic Republic of Pakistan.
+            </p>
+            <p>
+              You agree that the competent courts of Islamabad, Pakistan, including the
+              competent consumer courts, shall have jurisdiction over any disputes, claims
+              or matters arising out of or relating to these Terms and Conditions or your
+              use of our services.
             </p>
 
             <h2>16. Contact</h2>
             <p>
               Questions about these Terms:
               <br />
-              Email: <a href='mailto:info@courtiv.com'>info@courtiv.com</a>
+              Email: <a href={`mailto:${CONTACT_INFO.supportEmail}`}>{CONTACT_INFO.supportEmail}</a>
+              <br />
+              Phone: <a href={`tel:${CONTACT_INFO.phone}`}>{CONTACT_INFO.phone}</a>
+              <br />
+              {CONTACT_INFO.companyName}, {CONTACT_INFO.address}
             </p>
           </article>
         </div>

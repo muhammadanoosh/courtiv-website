@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { CONTACT_INFO } from '@/lib/contact-info'
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -35,18 +36,24 @@ export function SiteFooter() {
             <ul>
               <li><Link href='/privacy'>Privacy Policy</Link></li>
               <li><Link href='/terms'>Terms of Service</Link></li>
+              <li><a href='https://courtiv.com/refund-policy'>Refund &amp; Cancellation</a></li>
+              <li><a href='https://courtiv.com/complaints'>Customer Complaints</a></li>
             </ul>
           </div>
           <div>
             <h4>Contact</h4>
             <ul>
               <li>
-                <a href='mailto:info@courtiv.com'>info@courtiv.com</a>
+                <a href={`mailto:${CONTACT_INFO.supportEmail}`}>{CONTACT_INFO.supportEmail}</a>
               </li>
+              <li>
+                <a href={`tel:${CONTACT_INFO.phone}`}>{CONTACT_INFO.phone}</a>
+              </li>
+              <li>{CONTACT_INFO.address}</li>
             </ul>
           </div>
         </div>
-        <p className='footer-copy'>&copy; {year} Courtiv Pvt Ltd. All rights reserved.</p>
+        <p className='footer-copy'>&copy; {year} {CONTACT_INFO.companyName}. All rights reserved.</p>
       </div>
     </footer>
   )

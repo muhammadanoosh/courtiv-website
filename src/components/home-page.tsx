@@ -1,3 +1,4 @@
+import { CONTACT_INFO } from '@/lib/contact-info'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Reveal } from '@/components/reveal'
@@ -236,13 +237,16 @@ export function HomePage() {
           </Reveal>
           <Reveal className='contact-panel'>
             <div>
-              <a className='contact-email' href='mailto:info@courtiv.com'>
+              <a className='contact-email' href={`mailto:${CONTACT_INFO.supportEmail}`}>
                 <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' aria-hidden='true'>
                   <rect x='2' y='4' width='20' height='16' rx='2'></rect>
                   <path d='m22 7-10 7L2 7'></path>
                 </svg>
-                info@courtiv.com
+                {CONTACT_INFO.supportEmail}
               </a>
+              <p className='contact-meta'>
+                Phone: <a href={`tel:${CONTACT_INFO.phone}`}>{CONTACT_INFO.phone}</a>
+              </p>
               <p className='contact-meta'>We typically respond within one business day.</p>
             </div>
             <div className='contact-aside'>
@@ -265,8 +269,8 @@ export function HomePage() {
               and members in one CRM.
             </p>
             <div className='cta__actions'>
-              <a className='btn btn--primary btn--lg' href='mailto:info@courtiv.com'>
-                Email info@courtiv.com
+              <a className='btn btn--primary btn--lg' href={`mailto:${CONTACT_INFO.supportEmail}`}>
+                Email {CONTACT_INFO.supportEmail}
               </a>
               <Link className='btn btn--outline btn--lg' href='/#features'>
                 See features
